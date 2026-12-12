@@ -99,14 +99,8 @@ function ContactPage() {
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-14">
             {/* ---- the form: the single focal point of this page ---- */}
             <Reveal>
-              <div className="shadow-form relative overflow-hidden rounded-[1.75rem] border border-primary/30 bg-card p-6 sm:p-10">
-                <div
-                  className="pointer-events-none absolute inset-0 opacity-60"
-                  style={{ background: "var(--gradient-hero)" }}
-                />
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/70 to-transparent" />
-
-                <div className="relative">
+              <div className="shadow-panel rounded-[1.75rem] border border-border bg-card p-6 sm:p-10">
+                <div>
                   {sent ? (
                     <div className="flex flex-col items-start gap-4 py-10">
                       <span className="grid size-12 place-items-center rounded-full bg-accent/15 text-accent">
@@ -224,20 +218,20 @@ function ContactPage() {
                         />
                       </div>
 
-                      <label className="group flex cursor-pointer items-start gap-3.5 rounded-xl border border-border bg-background/40 p-4 transition-colors duration-200 hover:border-primary/40 hover:bg-background/70 has-[:checked]:border-primary/50 has-[:checked]:bg-primary/10">
-                        <span className="relative mt-0.5 grid size-5 shrink-0 place-items-center">
+                      <label className="group flex cursor-pointer items-start gap-3 border-t border-border/60 pt-5">
+                        <span className="relative mt-px grid size-[1.125rem] shrink-0 place-items-center">
                           <input
                             type="checkbox"
                             name="consent"
                             required
-                            className="peer absolute inset-0 size-5 cursor-pointer appearance-none rounded-md border border-border bg-background/80 transition-all duration-200 checked:border-primary checked:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/45 focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+                            className="checkbox-brand peer absolute inset-0 size-[1.125rem] cursor-pointer appearance-none rounded-[0.3rem] border border-input bg-background/60 transition-colors duration-150 hover:border-primary/60 checked:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-card"
                           />
                           <Check
-                            className="pointer-events-none size-3.5 scale-50 text-primary-foreground opacity-0 transition-all duration-200 peer-checked:scale-100 peer-checked:opacity-100"
+                            className="pointer-events-none size-3 scale-75 text-primary-foreground opacity-0 transition-all duration-150 peer-checked:scale-100 peer-checked:opacity-100"
                             strokeWidth={3.5}
                           />
                         </span>
-                        <span className="text-xs leading-relaxed text-muted-foreground transition-colors duration-200 group-hover:text-foreground/80">
+                        <span className="text-xs leading-relaxed text-muted-foreground transition-colors duration-150 group-hover:text-foreground/80">
                           Hozzájárulok, hogy a renovise a megadott adataimat a megkeresésem
                           megválaszolásához felhasználja.
                         </span>
