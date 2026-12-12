@@ -17,7 +17,7 @@ const COLUMNS = [
     title: "Ügynökség",
     links: [
       { label: "Rólunk", to: "/rolunk" },
-      { label: "Esettanulmányok", to: "/esettanulmanyok" },
+      { label: "Hogyan dolgozunk", to: "/folyamat" },
       { label: "Kapcsolat", to: "/kapcsolat" },
     ],
   },

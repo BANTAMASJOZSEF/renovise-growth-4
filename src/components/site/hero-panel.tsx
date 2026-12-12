@@ -9,6 +9,13 @@ export function HeroPanel() {
         <div className="pointer-events-none absolute inset-0 aurora opacity-40" />
         <div className="pointer-events-none absolute inset-0 dot-grid opacity-30" />
 
+        <div className="relative mb-3 flex items-center justify-between gap-3 px-1">
+          <span className="mono-label text-muted-foreground">
+            Minta riport · szemléltető adatok
+          </span>
+          <span className="mono-label text-muted-foreground/60">renovise</span>
+        </div>
+
         <div className="relative grid gap-3 sm:gap-4 lg:grid-cols-12">
           {/* leads stat */}
           <div className="rounded-2xl border border-border bg-card/85 p-5 backdrop-blur lg:col-span-4">
@@ -43,8 +50,10 @@ export function HeroPanel() {
                   <Sparkles className="size-4" />
                 </span>
                 <div>
-                  <p className="text-sm font-semibold text-foreground">Google Ads · Kovács Építő</p>
-                  <p className="text-xs text-muted-foreground">Kampány #4 218 · ma indult</p>
+                  <p className="text-sm font-semibold text-foreground">
+                    Google Ads · példa kampány
+                  </p>
+                  <p className="text-xs text-muted-foreground">Kampány #4 218 · szemléltető adat</p>
                 </div>
               </div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1">
@@ -93,11 +102,11 @@ export function HeroPanel() {
           <div className="rounded-2xl border border-border bg-card/85 p-5 backdrop-blur lg:col-span-3">
             <div className="flex items-center gap-3">
               <span className="grid size-9 place-items-center rounded-full bg-linear-to-br from-primary to-brand-glow text-xs font-bold text-primary-foreground">
-                TL
+                PL
               </span>
               <div>
                 <p className="text-sm font-semibold text-foreground">Új ajánlatkérés</p>
-                <p className="text-xs text-muted-foreground">Tetőlux · 2 perccel ezelőtt</p>
+                <p className="text-xs text-muted-foreground">Példa lead · 2 perccel ezelőtt</p>
               </div>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-foreground/85">

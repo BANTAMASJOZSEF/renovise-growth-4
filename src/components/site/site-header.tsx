@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 const NAV = [
   { to: "/szolgaltatasok", label: "Szolgáltatások" },
-  { to: "/esettanulmanyok", label: "Esettanulmányok" },
+  { to: "/folyamat", label: "Hogyan dolgozunk" },
   { to: "/rolunk", label: "Rólunk" },
   { to: "/kapcsolat", label: "Kapcsolat" },
 ] as const;

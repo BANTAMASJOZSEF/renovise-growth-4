@@ -26,8 +26,8 @@ export function CtaSection({
                 <ArrowButton to="/kapcsolat" variant="primary">
                   Ingyenes auditot kérek
                 </ArrowButton>
-                <ArrowButton to="/esettanulmanyok" variant="outline">
-                  Eredmények megtekintése
+                <ArrowButton to="/folyamat" variant="outline">
+                  Hogyan dolgozunk
                 </ArrowButton>
               </div>
             </div>

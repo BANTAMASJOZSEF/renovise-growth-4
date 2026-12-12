@@ -1,5 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Compass, Handshake, Ruler, ShieldCheck } from "lucide-react";
+import {
+  Compass,
+  Handshake,
+  MonitorSmartphone,
+  Ruler,
+  ShieldCheck,
+  Target,
+  Workflow,
+} from "lucide-react";
 
 import { ArrowButton } from "@/components/site/arrow-button";
 import { CtaSection } from "@/components/site/cta-section";
@@ -38,7 +46,7 @@ const VALUES = [
   {
     icon: Handshake,
     title: "Egy csapat, egy felelős",
-    text: "Nincs alvállalkozó lánc. A stratéga, a médiabuyer és a fejlesztő ugyanabban a Slack-csatornában van veled.",
+    text: "Nincs alvállalkozó lánc. A stratéga, a médiabuyer és a fejlesztő ugyanabban a csatornában van veled.",
   },
   {
     icon: Compass,
@@ -52,11 +60,34 @@ const VALUES = [
   },
 ];
 
-const TEAM = [
-  { name: "Nagy Réka", role: "Stratégia & ügyfélkapcsolat", initials: "NR" },
-  { name: "Tóth Bence", role: "Performance marketing", initials: "TB" },
-  { name: "Farkas Dóra", role: "Web & funnel fejlesztés", initials: "FD" },
-  { name: "Molnár Ákos", role: "CRM & automatizálás", initials: "MÁ" },
+const ROLES = [
+  {
+    icon: Compass,
+    title: "Stratégia & ügyfélkapcsolat",
+    text: "Ő tartja a fókuszt: melyik szolgáltatásra, melyik településen érdemes menni, és mit jelent a siker a te cégednél.",
+  },
+  {
+    icon: Target,
+    title: "Performance marketing",
+    text: "Google- és Meta-kampányok, kulcsszavak, közönségek, büdzsé-allokáció és heti optimalizálás.",
+  },
+  {
+    icon: MonitorSmartphone,
+    title: "Web & funnel",
+    text: "Oldal, landoló oldalak, űrlapok és mérés. Minden, ami a látogatóból ajánlatkérést csinál.",
+  },
+  {
+    icon: Workflow,
+    title: "CRM & automatizálás",
+    text: "Pipeline, értesítések, utánkövetési sorozatok — hogy egy megkeresés se hűljön ki.",
+  },
+];
+
+const FACTS = [
+  ["30 perc", "ingyenes audit, képernyőmegosztással"],
+  ["1 munkanap", "válaszidő minden megkeresésre"],
+  ["90 nap", "az első mérhető ciklus"],
+  ["3 hónap", "induló időszak, utána havi díj"],
 ];
 
 function AboutPage() {
@@ -71,14 +102,14 @@ function AboutPage() {
             <span className="text-gradient-brand">mérnöki precizitással</span>
           </>
         }
-        lead="2019 óta dolgozunk kivitelező, tetőfedő, nyílászáró- és felújító cégekkel. Nem minden iparágat szolgálunk ki — ez a specializáció a legnagyobb előnyöd."
+        lead="A renovise fiatal ügynökség, egyetlen fókusszal: kivitelező, tetőfedő, nyílászáró- és felújító cégek marketingje. Nem minden iparágat szolgálunk ki — ez a specializáció a legnagyobb előnyöd."
       >
         <div className="flex flex-wrap gap-3">
           <ArrowButton to="/kapcsolat" variant="primary">
             Ismerkedjünk meg
           </ArrowButton>
-          <ArrowButton to="/esettanulmanyok" variant="outline">
-            Eredményeink
+          <ArrowButton to="/folyamat" variant="outline">
+            Hogyan dolgozunk
           </ArrowButton>
         </div>
       </PageHero>
@@ -93,10 +124,10 @@ function AboutPage() {
             </h2>
             <div className="mt-6 flex flex-col gap-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
               <p>
-                Egy generálkivitelező ügyfélnél láttuk először, mennyi pénz megy el a semmire: havi
-                400 000 Ft hirdetés, 60 beérkező ajánlatkérés, és ebből 11-re válaszoltak. Nem
-                azért, mert nem érdekelte őket — hanem mert nem volt rendszer, ami emlékeztette
-                volna őket.
+                Az építőiparban egy ajánlatkérés sokkal többet ér, mint egy webáruház látogatója:
+                egy tetőcsere vagy egy generálkivitelezés milliós tétel. Mégis itt látni a legtöbb
+                helyen, hogy a megkeresések hetekig válasz nélkül állnak, mert nincs rendszer, ami
+                emlékeztetne rájuk.
               </p>
               <p>
                 Ez a felismerés lett a renovise alapja. Nem hirdetéskezelő cég vagyunk, hanem
@@ -104,9 +135,9 @@ function AboutPage() {
                 mérünk, ami mérhető.
               </p>
               <p>
-                Ma 30+ építőipari céggel dolgozunk, jellemzően 5–50 fős vállalkozásokkal. A legtöbb
-                ügyfelünk az első három hónap után a hirdetési büdzséjét is növeli — mert végre
-                látja, mi térül meg.
+                Új ügynökségként indulunk, ezért az első partnereinkkel különösen szoroson
+                dolgozunk: heti egyeztetés, induló ár, és a valós számokból születő első
+                esettanulmányok — az ő hozzájárulásukkal.
               </p>
             </div>
           </Reveal>
@@ -114,8 +145,8 @@ function AboutPage() {
           <Reveal delay={120}>
             <div className="relative overflow-hidden rounded-3xl border border-border">
               <img
-                src="https://vibe.filesafe.space/1797115214266089135/assets/f4e926bd-ad4f-41e8-8e2d-bd252dc30317.png"
-                alt="A renovise csapata az irodában, építőipari terveket és kampányadatokat átnézve"
+                src="https://vibe.filesafe.space/1797115214266089135/assets/740342b0-6948-4827-b04b-3c4631ecd2a6.png"
+                alt="Építőipari tervek, bukósisak és kampányriport egy asztalon — a renovise munkamódszere"
                 loading="lazy"
                 className="aspect-[4/3] w-full object-cover"
               />
@@ -125,15 +156,10 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* numbers */}
+      {/* facts */}
       <section className="border-y border-border bg-night px-5 py-16 sm:px-8 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            ["2019", "alapítás éve"],
-            ["30+", "építőipari ügyfél"],
-            ["1,4 Mrd Ft", "ügyfélbevétel, amit hirdetésből generáltunk"],
-            ["98%", "ügyfélmegtartás"],
-          ].map(([value, label], i) => (
+          {FACTS.map(([value, label], i) => (
             <Reveal key={label} delay={i * 70}>
               <div className="border-l border-border pl-5">
                 <p className="font-display text-3xl font-semibold text-foreground">{value}</p>
@@ -170,28 +196,29 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* team */}
+      {/* roles */}
       <section className="bg-paper px-5 pb-20 text-paper-foreground sm:px-8 sm:pb-28">
         <div className="mx-auto max-w-7xl border-t border-hairline pt-16">
           <Reveal>
-            <Eyebrow tone="ink">A csapat</Eyebrow>
+            <Eyebrow tone="ink">Kivel dolgozol</Eyebrow>
             <h2 className="mt-6 max-w-xl text-4xl leading-[1.05] font-semibold sm:text-5xl">
               Kis csapat, közvetlen elérés
             </h2>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-ink-muted">
-              Nincs account manager lánc. Azokkal beszélsz, akik a munkát is végzik.
+              Nincs account manager lánc. Azokkal beszélsz, akik a munkát is végzik — négy
+              területen, egy csatornán.
             </p>
           </Reveal>
 
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {TEAM.map((member, i) => (
-              <Reveal key={member.name} delay={i * 70}>
+            {ROLES.map((role, i) => (
+              <Reveal key={role.title} delay={i * 70}>
                 <div className="flex h-full flex-col rounded-2xl border border-hairline bg-paper p-6">
-                  <span className="grid size-14 place-items-center rounded-full bg-linear-to-br from-brand-deep to-brand-glow font-display text-base font-semibold text-primary-foreground">
-                    {member.initials}
+                  <span className="grid size-11 place-items-center rounded-xl border border-hairline bg-paper-foreground/5 text-brand-deep">
+                    <role.icon className="size-5" />
                   </span>
-                  <p className="mt-5 text-base font-semibold">{member.name}</p>
-                  <p className="mt-1 text-xs text-ink-muted">{member.role}</p>
+                  <p className="mt-5 text-base font-semibold">{role.title}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">{role.text}</p>
                 </div>
               </Reveal>
             ))}

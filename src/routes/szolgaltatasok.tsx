@@ -37,6 +37,20 @@ export const Route = createFileRoute("/szolgaltatasok")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQ.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
+        }),
+      },
+    ],
   }),
   component: ServicesPage,
 });
@@ -236,8 +250,8 @@ function ServicesPage() {
           <ArrowButton to="/kapcsolat" variant="primary">
             Ingyenes auditot kérek
           </ArrowButton>
-          <ArrowButton to="/esettanulmanyok" variant="outline">
-            Eredmények
+          <ArrowButton to="/folyamat" variant="outline">
+            Hogyan dolgozunk
           </ArrowButton>
         </div>
       </PageHero>

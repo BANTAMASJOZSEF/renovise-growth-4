@@ -8,6 +8,7 @@ import {
   Megaphone,
   MonitorSmartphone,
   Search,
+  ShieldCheck,
   Target,
   Workflow,
 } from "lucide-react";
@@ -18,6 +19,37 @@ import { Eyebrow } from "@/components/site/eyebrow";
 import { FaqAccordion, type FaqItem } from "@/components/site/faq-accordion";
 import { HeroPanel } from "@/components/site/hero-panel";
 import { Reveal } from "@/components/site/reveal";
+
+const FAQ: FaqItem[] = [
+  {
+    q: "Mennyi idő alatt látszik eredmény?",
+    a: "Az első ajánlatkérések általában 2–3 héten belül megjelennek, a stabil, kiszámítható leadmennyiség 8–12 hét. A weboldal- és funnel-építés ezt előzi meg, mert a hirdetés csak olyan jó, amilyen oldalra küldjük.",
+  },
+  {
+    q: "Mekkora a minimális havi büdzsé?",
+    a: "Építőiparban a hirdetési költés jellemzően 300 000 Ft-tól indul, az ügynökségi díj ettől független, fix összeg. Az audit után pontos számot adunk arra, mennyi leadre számíthatsz adott büdzsénél.",
+  },
+  {
+    q: "Miért nincs esettanulmány az oldalon?",
+    a: "Mert még nincs mögöttük valós ügyfél. A renovise új ügynökség: nem más cégek eredményeit tesszük a saját oldalunkra, és nem találunk ki számokat. Az első projektek után, az ügyfelek hozzájárulásával tesszük ki a valós adatokat.",
+  },
+  {
+    q: "Kisvállalkozással is dolgoztok?",
+    a: "Igen. Elsősorban 5–50 fős kivitelező, tetőfedő, nyílászáró- vagy felújító cégekkel szeretnénk dolgozni. A rendszert a cég méretéhez szabjuk, nem fordítva.",
+  },
+  {
+    q: "Nekünk már van weboldalunk. Át kell építeni?",
+    a: "Nem feltétlenül. Ha a jelenlegi oldal gyors, mobilbarát és van rajta tiszta ajánlatkérő útvonal, akkor a hirdetést és a funnelt arra építjük. Ha nem, megmutatjuk, mi az a 3 dolog, ami a legtöbb leadet viszi el.",
+  },
+  {
+    q: "Milyen CRM-et használtok?",
+    a: "Építőiparra szabott CRM-rendszert állítunk be: ajánlatkérés → ajánlat → egyeztetés → szerződés pipeline, emlékeztetőkkel és automatizált utánkövetéssel. Meglévő rendszeredhez is tudunk kapcsolódni.",
+  },
+  {
+    q: "Van hosszú távú szerződés?",
+    a: "Nincs 12 hónapos elköteleződés. 3 hónapos induló időszakkal dolgozunk, utána havi díjas együttműködés — ha az eredmények nem győznek meg, bármikor kiléphetsz.",
+  },
+];
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -48,21 +80,30 @@ export const Route = createFileRoute("/")({
             "Építőipari cégek marketing ügynöksége: Google- és Facebook-hirdetés, weboldal, funnel, CRM és automatizált utánkövetés.",
           areaServed: "HU",
           email: "hello@renovise.hu",
-          telephone: "+36 30 123 4567",
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: "Váci utca 12.",
-            postalCode: "1052",
-            addressLocality: "Budapest",
-            addressCountry: "HU",
-          },
           knowsAbout: [
             "Építőipari marketing",
             "Google Ads",
             "Facebook Ads",
-            "CRM",
             "Marketing automatizálás",
+            "CRM",
+            "Konverzióoptimalizálás",
           ],
+          audience: {
+            "@type": "Audience",
+            audienceType: "Építőipari vállalkozások",
+          },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQ.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
         }),
       },
     ],
@@ -141,100 +182,37 @@ const STEPS = [
   },
 ];
 
-const CASES = [
+const SEGMENTS = [
+  "GENERÁLKIVITELEZŐK",
+  "TETŐFEDŐK",
+  "HOMLOKZAT & SZIGETELÉS",
+  "NYÍLÁSZÁRÓ",
+  "FELÚJÍTÁS",
+  "KÖNNYŰSZERKEZET",
+  "BURKOLÁS",
+  "NAPELEM & GÉPÉSZET",
+];
+
+const PROMISES = [
   {
-    client: "Kovács Építő Kft.",
-    tag: "Generálkivitelezés · Budapest",
-    title: "3,1× több ajánlatkérés 90 nap alatt",
-    image:
-      "https://vibe.filesafe.space/1797115214266089135/assets/9275de11-431b-4f11-a7bf-78b16ec1a408.png",
-    stats: [
-      ["3,1×", "több ajánlatkérés"],
-      ["1 850 Ft", "költség / lead"],
-      ["42%", "ajánlat → szerződés"],
-    ],
+    title: "Valós mérés, nem iparági átlag",
+    text: "Kampány-, űrlap- és CRM-szintű követés. A riportban a te kampányaid számait látod, nem egy kitalált benchmarkot.",
   },
   {
-    client: "Tetőlux",
-    tag: "Tetőfedés · országos",
-    title: "Országos lefedettség helyi költségen",
-    image:
-      "https://vibe.filesafe.space/1797115214266089135/assets/18b66796-6d5b-441f-aada-31be29c6710c.png",
-    stats: [
-      ["−38%", "költség / lead"],
-      ["4,2%", "kattintási arány"],
-      ["12 hét", "első megtérülés"],
-    ],
+    title: "Első három partner",
+    text: "Az első három építőipari ügyféllel induló áron és heti egyeztetéssel dolgozunk. Cserébe valós referenciát és esettanulmányt kérünk.",
   },
   {
-    client: "Stonework",
-    tag: "Homlokzat & felújítás",
-    title: "Az utánkövetés lett a legjobb értékesítő",
-    image:
-      "https://vibe.filesafe.space/1797115214266089135/assets/218ee772-6d2d-4b39-953a-0aa70eae8eb5.png",
-    stats: [
-      ["+27%", "zárási arány"],
-      ["0", "elveszett lead"],
-      ["5 nap", "átlagos válaszidő → 4 óra"],
-    ],
+    title: "Esettakarítás 3 hónap után",
+    text: "Az első esettanulmányokat 3–6 hónap múlva tesszük ki, a valós számokkal és az ügyfél írásos hozzájárulásával.",
   },
 ];
 
-const TESTIMONIALS = [
-  {
-    quote:
-      "Korábban a Facebook-hirdetés csak lájkokat hozott. Most hetente jön 8–10 komoly ajánlatkérés, és mindegyik bent van a CRM-ben.",
-    name: "Kovács Zsolt",
-    role: "ügyvezető, Kovács Építő Kft.",
-  },
-  {
-    quote:
-      "A weboldal és a funnel újraépítése után ugyanannyi hirdetésből kétszer annyi megkeresés jött. A riportot értem, nem csak nézem.",
-    name: "Balogh Anita",
-    role: "marketing, Tetőlux",
-  },
-  {
-    quote:
-      "Az automatizált utánkövetés fogta meg a legtöbb munkát. Amire eddig hetek múlva emlékeztünk, az most 4 órán belül választ kap.",
-    name: "Szabó Márton",
-    role: "tulajdonos, Stonework",
-  },
-];
-
-const FAQ: FaqItem[] = [
-  {
-    q: "Mennyi idő alatt látszik eredmény?",
-    a: "Az első ajánlatkérések általában 2–3 héten belül megjelennek, a stabil, kiszámítható leadmennyiség 8–12 hét. A weboldal- és funnel-építés ezt előzi meg, mert a hirdetés csak olyan jó, amilyen oldalra küldjük.",
-  },
-  {
-    q: "Mekkora a minimális havi büdzsé?",
-    a: "Építőiparban a hirdetési költés jellemzően 300 000 Ft-tól indul, az ügynökségi díj ettől független, fix összeg. Az audit után pontos számot adunk arra, mennyi leadre számíthatsz adott büdzsénél.",
-  },
-  {
-    q: "Kisvállalkozással is dolgoztok?",
-    a: "Igen. Ügyfeleink többsége 5–50 fős kivitelező, tetőfedő, nyílászáró- vagy felújító cég. A rendszert a cég méretéhez szabjuk, nem fordítva.",
-  },
-  {
-    q: "Nekünk már van weboldalunk. Át kell építeni?",
-    a: "Nem feltétlenül. Ha a jelenlegi oldal gyors, mobilbarát és van rajta tiszta ajánlatkérő útvonal, akkor a hirdetést és a funnelt arra építjük. Ha nem, megmutatjuk, mi az a 3 dolog, ami a legtöbb leadet viszi el.",
-  },
-  {
-    q: "Milyen CRM-et használtok?",
-    a: "Saját, építőiparra szabott CRM-rendszert állítunk be: ajánlatkérés → ajánlat → egyeztetés → szerződés pipeline, emlékeztetőkkel és automatizált utánkövetéssel. Meglévő rendszeredhez is tudunk kapcsolódni.",
-  },
-  {
-    q: "Van hosszú távú szerződés?",
-    a: "Nincs 12 hónapos elköteleződés. 3 hónapos induló időszakkal dolgozunk, utána havi díjas együttműködés — ha az eredmények nem győznek meg, bármikor kiléphetsz.",
-  },
-];
-
-const CLIENTS = [
-  "KOVÁCS ÉPÍTŐ",
-  "TETŐLUX",
-  "STONEWORK",
-  "ALFA KIVITELEZŐ",
-  "GRANIT & BETON",
-  "HOMLOK MESTER",
+const GUARANTEES = [
+  "Nincs 12 hónapos szerződés",
+  "Havi riport a te számaiddal",
+  "Hirdetési fiók a te neveden",
+  "Átlátható, fix ügynökségi díj",
 ];
 
 function HomePage() {
@@ -252,7 +230,7 @@ function HomePage() {
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <Reveal>
-              <Eyebrow>Építőipari marketing · 2019 óta</Eyebrow>
+              <Eyebrow>Építőipari marketing specialista</Eyebrow>
             </Reveal>
             <Reveal delay={80}>
               <h1 className="mt-7 text-[2.6rem] leading-[1.02] font-semibold text-foreground sm:text-6xl lg:text-7xl">
@@ -273,7 +251,7 @@ function HomePage() {
                 <ArrowButton to="/kapcsolat" variant="primary">
                   Ingyenes auditot kérek
                 </ArrowButton>
-                <ArrowButton to="/szolgaltatasok" variant="outline">
+                <ArrowButton to="/folyamat" variant="outline">
                   Hogyan dolgozunk
                 </ArrowButton>
               </div>
@@ -286,16 +264,16 @@ function HomePage() {
         </div>
       </section>
 
-      {/* ---------------- CLIENT STRIP ---------------- */}
+      {/* ---------------- SEGMENTS ---------------- */}
       <section className="border-y border-border bg-background py-8">
-        <p className="text-center mono-label text-muted-foreground">
-          Építőipari cégek, akikkel dolgozunk
-        </p>
+        <h2 className="text-center mono-label text-muted-foreground">
+          Kikkel dolgozunk · építőipari szakterületek
+        </h2>
         <div className="relative mt-6 overflow-hidden">
           <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-linear-to-r from-background to-transparent" />
           <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-linear-to-l from-background to-transparent" />
           <div className="flex w-max animate-marquee gap-14 pr-14">
-            {[...CLIENTS, ...CLIENTS].map((name, i) => (
+            {[...SEGMENTS, ...SEGMENTS].map((name, i) => (
               <span
                 key={`${name}-${i}`}
                 className="font-display text-lg font-semibold tracking-tight whitespace-nowrap text-foreground/35"
@@ -401,95 +379,48 @@ function HomePage() {
         </div>
       </section>
 
-      {/* ---------------- CASES ---------------- */}
+      {/* ---------------- HONESTY / FIRST CLIENTS ---------------- */}
       <section className="bg-paper px-5 py-20 text-paper-foreground sm:px-8 sm:py-28">
         <div className="mx-auto max-w-7xl">
-          <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
             <Reveal>
-              <Eyebrow tone="ink">Eredmények</Eyebrow>
+              <Eyebrow tone="ink">Őszintén</Eyebrow>
               <h2 className="mt-6 max-w-xl text-4xl leading-[1.05] font-semibold sm:text-5xl">
-                Számok, amiket a kivitelező is ért
+                Még nincsenek esettanulmányaink. Nem is találunk ki őket.
               </h2>
+              <p className="mt-5 max-w-lg text-base leading-relaxed text-ink-muted">
+                A renovise fiatal ügynökség, egyetlen fókusszal: építőipar. Ahelyett, hogy más cégek
+                eredményeit tennénk a saját oldalunkra, megmutatjuk, pontosan mit kapsz az első 90
+                napban — és hogyan mérjük.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <ArrowButton to="/kapcsolat" variant="ink">
+                  Az első három partner közé kérem
+                </ArrowButton>
+                <ArrowButton to="/folyamat" variant="outline">
+                  90 napos terv
+                </ArrowButton>
+              </div>
             </Reveal>
-            <Reveal delay={100}>
-              <ArrowButton to="/esettanulmanyok" variant="ink">
-                Összes esettanulmány
-              </ArrowButton>
-            </Reveal>
-          </div>
 
-          <div className="mt-14 grid gap-6 lg:grid-cols-3">
-            {CASES.map((item, i) => (
-              <Reveal key={item.client} delay={i * 80}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-hairline bg-card">
-                  <div className="relative aspect-[16/10] overflow-hidden">
-                    <img
-                      src={item.image}
-                      alt={`${item.client} — ${item.tag}`}
-                      loading="lazy"
-                      className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-linear-to-t from-night/80 via-night/10 to-transparent" />
-                    <span className="absolute bottom-4 left-4 mono-label text-foreground/90">
-                      {item.tag}
-                    </span>
-                  </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <p className="font-display text-sm font-semibold tracking-wide text-accent">
-                      {item.client}
-                    </p>
-                    <h3 className="mt-2 text-xl leading-snug font-semibold text-foreground">
-                      {item.title}
-                    </h3>
-                    <dl className="mt-6 grid grid-cols-3 gap-3 border-t border-border pt-5">
-                      {item.stats.map(([value, label]) => (
-                        <div key={label}>
-                          <dt className="font-display text-lg font-semibold text-foreground">
-                            {value}
-                          </dt>
-                          <dd className="mt-1 text-[11px] leading-snug text-muted-foreground">
-                            {label}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------------- TESTIMONIALS ---------------- */}
-      <section className="bg-paper px-5 pb-20 text-paper-foreground sm:px-8 sm:pb-28">
-        <div className="mx-auto max-w-7xl">
-          <Reveal>
-            <div className="grid gap-6 border-t border-hairline pt-14 lg:grid-cols-3">
-              {TESTIMONIALS.map((t) => (
-                <figure
-                  key={t.name}
-                  className="flex h-full flex-col justify-between rounded-2xl border border-hairline bg-paper p-7"
-                >
-                  <blockquote className="text-base leading-relaxed text-paper-foreground">
-                    „{t.quote}”
-                  </blockquote>
-                  <figcaption className="mt-7 flex items-center gap-3 border-t border-hairline pt-5">
-                    <span className="grid size-10 place-items-center rounded-full bg-linear-to-br from-brand-deep to-brand-glow text-xs font-bold text-primary-foreground">
-                      {t.name
-                        .split(" ")
-                        .map((p) => p[0])
-                        .join("")}
-                    </span>
-                    <div>
-                      <p className="text-sm font-semibold text-paper-foreground">{t.name}</p>
-                      <p className="text-xs text-ink-muted">{t.role}</p>
+            <div className="flex flex-col gap-4">
+              {PROMISES.map((item, i) => (
+                <Reveal key={item.title} delay={i * 80}>
+                  <div className="rounded-2xl border border-hairline bg-paper p-6 sm:p-7">
+                    <div className="flex items-start gap-4">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-hairline bg-paper-foreground/5 text-brand-deep">
+                        <ShieldCheck className="size-5" />
+                      </span>
+                      <div>
+                        <h3 className="text-lg font-semibold">{item.title}</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-ink-muted">{item.text}</p>
+                      </div>
                     </div>
-                  </figcaption>
-                </figure>
+                  </div>
+                </Reveal>
               ))}
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -541,22 +472,17 @@ function HomePage() {
           </div>
 
           <Reveal className="mt-10">
-            <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-t border-border pt-8">
-              {[
-                "Google Ads Partner",
-                "Meta Business Partner",
-                "Átlagos CPL −31%",
-                "98% ügyfélmegtartás",
-              ].map((item) => (
-                <span
+            <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-t border-border pt-8">
+              {GUARANTEES.map((item) => (
+                <li
                   key={item}
                   className="inline-flex items-center gap-2 text-sm text-muted-foreground"
                 >
                   <ArrowUpRight className="size-3.5 text-accent" />
                   {item}
-                </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </Reveal>
         </div>
       </section>
