@@ -397,7 +397,7 @@ function HomePage() {
                 <ArrowButton to="/kapcsolat" variant="ink">
                   Az első három partner közé kérem
                 </ArrowButton>
-                <ArrowButton to="/folyamat" variant="paper">
+                <ArrowButton to="/folyamat" variant="ink-soft">
                   90 napos terv
                 </ArrowButton>
               </div>
