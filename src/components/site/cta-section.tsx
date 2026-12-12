@@ -24,7 +24,7 @@ export function CtaSection({
               </p>
               <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
                 <ArrowButton to="/kapcsolat" variant="primary">
-                  Ingyenes auditot kérek
+                  Visszahívást kérek
                 </ArrowButton>
                 <ArrowButton to="/folyamat" variant="outline">
                   Hogyan dolgozunk

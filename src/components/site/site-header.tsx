@@ -57,7 +57,7 @@ export function SiteHeader() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <ArrowButton to="/kapcsolat" variant="primary">
-            Ingyenes audit
+            Visszahívást kérek
           </ArrowButton>
         </div>
 
@@ -90,7 +90,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <ArrowButton to="/kapcsolat" className="mt-2 w-full">
-            Ingyenes audit
+            Visszahívást kérek
           </ArrowButton>
         </nav>
       </div>

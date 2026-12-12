@@ -27,7 +27,7 @@ const FAQ: FaqItem[] = [
   },
   {
     q: "Mekkora a minimális havi büdzsé?",
-    a: "Építőiparban a hirdetési költés jellemzően 300 000 Ft-tól indul, az ügynökségi díj ettől független, fix összeg. Az audit után pontos számot adunk arra, mennyi leadre számíthatsz adott büdzsénél.",
+    a: "Építőiparban a hirdetési költés jellemzően 300 000 Ft-tól indul, az ügynökségi díj ettől független, fix összeg. A visszahívás után pontos számot adunk arra, mennyi leadre számíthatsz adott büdzsénél.",
   },
   {
     q: "Miért nincs esettanulmány az oldalon?",
@@ -249,7 +249,7 @@ function HomePage() {
             <Reveal delay={240}>
               <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
                 <ArrowButton to="/kapcsolat" variant="primary">
-                  Ingyenes auditot kérek
+                  Visszahívást kérek
                 </ArrowButton>
                 <ArrowButton to="/folyamat" variant="outline">
                   Hogyan dolgozunk
@@ -350,7 +350,7 @@ function HomePage() {
                 </p>
                 <div className="mt-8">
                   <ArrowButton to="/kapcsolat" variant="primary">
-                    Kezdjük az audittal
+                    Kérj visszahívást
                   </ArrowButton>
                 </div>
               </Reveal>

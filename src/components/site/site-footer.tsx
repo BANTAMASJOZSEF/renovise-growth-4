@@ -75,14 +75,14 @@ export function SiteFooter() {
           <div>
             <h3 className="mono-label text-muted-foreground">Kezdjük itt</h3>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              30 perces ingyenes audit: átnézzük a hirdetéseidet, a weboldaladat és a
-              leadkezelésedet.
+              Kérj visszahívást: egy munkanapon belül hívunk, és 30 perc alatt átnézzük a
+              hirdetéseidet, a weboldaladat és a leadkezelésedet.
             </p>
             <Link
               to="/kapcsolat"
               className="group gradient-button mt-5 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors"
             >
-              Auditot kérek
+              Visszahívást kérek
               <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>

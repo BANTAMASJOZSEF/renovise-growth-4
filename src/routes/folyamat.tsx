@@ -124,7 +124,7 @@ function ProcessPage() {
       >
         <div className="flex flex-wrap gap-3">
           <ArrowButton to="/kapcsolat" variant="primary">
-            Ingyenes auditot kérek
+            Visszahívást kérek
           </ArrowButton>
           <ArrowButton to="/szolgaltatasok" variant="outline">
             Szolgáltatások
@@ -254,8 +254,8 @@ function ProcessPage() {
       </section>
 
       <CtaSection
-        title="Kezdjük a 30 perces audittal"
-        text="Átnézzük a hirdetéseidet, az oldaladat és a leadkezelésedet. A végén kapsz egy listát arról, mit érdemes először rendbe tenni — kötelezettség nélkül."
+        title="Kezdjük egy 30 perces hívással"
+        text="Kérj visszahívást, és egy munkanapon belül hívunk. Átnézzük a hirdetéseidet, az oldaladat és a leadkezelésedet — a végén kapsz egy listát arról, mit érdemes először rendbe tenni."
       />
     </>
   );

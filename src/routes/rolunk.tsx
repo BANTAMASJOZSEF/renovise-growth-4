@@ -84,7 +84,7 @@ const ROLES = [
 ];
 
 const FACTS = [
-  ["30 perc", "ingyenes audit, képernyőmegosztással"],
+  ["30 perc", "ingyenes hívás, képernyőmegosztással"],
   ["1 munkanap", "válaszidő minden megkeresésre"],
   ["90 nap", "az első mérhető ciklus"],
   ["3 hónap", "induló időszak, utána havi díj"],

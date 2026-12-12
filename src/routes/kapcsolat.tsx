@@ -15,13 +15,13 @@ export const Route = createFileRoute("/kapcsolat")({
       {
         name: "description",
         content:
-          "Kérj ingyenes 30 perces marketing auditot építőipari cégednek. Írj nekünk, egy munkanapon belül válaszolunk.",
+          "Kérj visszahívást építőipari cégednek: egy munkanapon belül hívunk, 30 perc alatt átnézzük a hirdetést, a weboldalt és a leadkezelést.",
       },
       { property: "og:title", content: "Kapcsolat — renovise" },
       {
         property: "og:description",
         content:
-          "Ingyenes audit: hirdetés, weboldal, funnel és leadkezelés átnézése 30 perc alatt.",
+          "Visszahívás egy munkanapon belül: hirdetés, weboldal, funnel és leadkezelés átnézése 30 perc alatt.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -56,8 +56,8 @@ function ContactPage() {
     const form = event.currentTarget;
     const data = new FormData(form);
 
-    if (!data.get("name") || !data.get("email")) {
-      toast.error("Add meg a nevedet és az e-mail címedet.");
+    if (!data.get("name") || !data.get("phone")) {
+      toast.error("Add meg a nevedet és a telefonszámodat.");
       return;
     }
 
@@ -101,8 +101,8 @@ function ContactPage() {
                   </span>
                   <h2 className="text-2xl font-semibold text-foreground">Megkaptuk az üzenetet</h2>
                   <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-                    Egy munkanapon belül jelentkezünk e-mailben. Ha sürgős, hívj minket a +36 30 123
-                    4567 számon.
+                    Egy munkanapon belül visszahívunk a megadott számon. Ha addig is sürgős, hívj
+                    minket a +36 30 123 4567 számon.
                   </p>
                   <button
                     type="button"
@@ -115,9 +115,10 @@ function ContactPage() {
               ) : (
                 <form onSubmit={handleSubmit} className="flex flex-col gap-5">
                   <div>
-                    <h2 className="text-xl font-semibold text-foreground">Ingyenes audit kérése</h2>
+                    <h2 className="text-xl font-semibold text-foreground">Visszahívást kérek</h2>
                     <p className="mt-1.5 text-sm text-muted-foreground">
-                      30 perc, képernyőmegosztás, írásos összefoglaló.
+                      Add meg a számod, és egy munkanapon belül visszahívunk. 30 perc,
+                      képernyőmegosztás, írásos összefoglaló.
                     </p>
                   </div>
 
@@ -136,6 +137,20 @@ function ContactPage() {
                       />
                     </div>
                     <div>
+                      <label className={labelClass} htmlFor="phone">
+                        Telefon *
+                      </label>
+                      <input
+                        id="phone"
+                        name="phone"
+                        type="tel"
+                        required
+                        autoComplete="tel"
+                        placeholder="+36 30 123 4567"
+                        className={inputClass}
+                      />
+                    </div>
+                    <div>
                       <label className={labelClass} htmlFor="company">
                         Cég
                       </label>
@@ -149,28 +164,14 @@ function ContactPage() {
                     </div>
                     <div>
                       <label className={labelClass} htmlFor="email">
-                        E-mail *
+                        E-mail
                       </label>
                       <input
                         id="email"
                         name="email"
                         type="email"
-                        required
                         autoComplete="email"
                         placeholder="zsolt@kovacs-epito.hu"
-                        className={inputClass}
-                      />
-                    </div>
-                    <div>
-                      <label className={labelClass} htmlFor="phone">
-                        Telefon
-                      </label>
-                      <input
-                        id="phone"
-                        name="phone"
-                        type="tel"
-                        autoComplete="tel"
-                        placeholder="+36 30 123 4567"
                         className={inputClass}
                       />
                     </div>
@@ -222,7 +223,7 @@ function ContactPage() {
                     disabled={sending}
                     className="group gradient-button inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-colors disabled:opacity-60"
                   >
-                    {sending ? "Küldés…" : "Auditot kérek"}
+                    {sending ? "Küldés…" : "Visszahívást kérek"}
                     <Send className="size-4 transition-transform group-hover:translate-x-0.5" />
                   </button>
                 </form>
@@ -275,8 +276,11 @@ function ContactPage() {
                 <p className="mono-label text-muted-foreground">Mi történik utána</p>
                 <ol className="mt-5 flex flex-col gap-5">
                   {[
-                    ["Válasz egy munkanapon belül", "Nem sablon e-mail: átnézzük, amit írtál."],
-                    ["30 perces audit hívás", "Képernyőmegosztással, konkrét megállapításokkal."],
+                    [
+                      "Visszahívás egy munkanapon belül",
+                      "Nem sablon e-mail: átnézzük, amit írtál.",
+                    ],
+                    ["30 perces hívás", "Képernyőmegosztással, konkrét megállapításokkal."],
                     [
                       "Írásos javaslat",
                       "Prioritási lista és büdzsé-javaslat, kötelezettség nélkül.",
