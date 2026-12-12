@@ -171,19 +171,6 @@ const GROUPS = [
 
 const PACKAGES = [
   {
-    name: "Audit",
-    price: "Ingyenes",
-    text: "30 perc képernyőmegosztás + írásos összefoglaló.",
-    items: [
-      "Hirdetési fiókok átnézése",
-      "Weboldal- és funnel-audit",
-      "Leadkezelés feltérképezése",
-      "Prioritási lista",
-    ],
-    cta: "Auditot kérek",
-    featured: false,
-  },
-  {
     name: "Rendszerépítés",
     price: "Projekt alapú",
     text: "Weboldal, funnel, űrlapok, CRM és automatizmusok.",
@@ -248,7 +235,7 @@ function ServicesPage() {
       >
         <div className="flex flex-wrap gap-3">
           <ArrowButton to="/kapcsolat" variant="primary">
-            Ingyenes auditot kérek
+            Ajánlatot kérek
           </ArrowButton>
           <ArrowButton to="/folyamat" variant="outline">
             Hogyan dolgozunk
@@ -324,13 +311,13 @@ function ServicesPage() {
                 Hogyan indulunk el
               </h2>
               <p className="mt-5 text-base leading-relaxed text-ink-muted">
-                Nincs 12 hónapos elköteleződés. Az audit ingyenes, a rendszerépítés fix árú projekt,
-                a havi marketing pedig addig fut, amíg hozza a számokat.
+                Nincs 12 hónapos elköteleződés. A rendszerépítés fix árú projekt, a havi marketing
+                pedig addig fut, amíg hozza a számokat.
               </p>
             </Reveal>
           </div>
 
-          <div className="mt-12 grid gap-5 lg:grid-cols-3">
+          <div className="mt-12 grid gap-5 md:grid-cols-2">
             {PACKAGES.map((pkg, i) => (
               <Reveal key={pkg.name} delay={i * 80}>
                 <div
