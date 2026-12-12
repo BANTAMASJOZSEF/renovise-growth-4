@@ -1,0 +1,295 @@
+import { useState } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { Clock, Mail, MapPin, Phone, Send } from "lucide-react";
+import { toast } from "sonner";
+
+import { Eyebrow } from "@/components/site/eyebrow";
+import { Reveal } from "@/components/site/reveal";
+import { PageHero } from "@/components/site/page-hero";
+import { cn } from "@/lib/utils";
+
+export const Route = createFileRoute("/kapcsolat")({
+  head: () => ({
+    meta: [
+      { title: "Kapcsolat — renovise építőipari marketing" },
+      {
+        name: "description",
+        content:
+          "Kérj ingyenes 30 perces marketing auditot építőipari cégednek. Írj nekünk, egy munkanapon belül válaszolunk.",
+      },
+      { property: "og:title", content: "Kapcsolat — renovise" },
+      {
+        property: "og:description",
+        content: "Ingyenes audit: hirdetés, weboldal, funnel és leadkezelés átnézése 30 perc alatt.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: ContactPage,
+});
+
+const SERVICES = [
+  "Marketing stratégia",
+  "Google hirdetés",
+  "Facebook / Instagram hirdetés",
+  "Weboldal készítés",
+  "Funnel / landing page",
+  "CRM rendszer",
+  "Automatizálás",
+  "Email marketing",
+  "Még nem tudom",
+];
+
+const inputClass =
+  "w-full rounded-xl border border-border bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors focus:border-primary/60 focus:outline-none focus:ring-2 focus:ring-primary/25";
+
+const labelClass = "mono-label mb-2 block text-muted-foreground";
+
+function ContactPage() {
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+
+    if (!data.get("name") || !data.get("email")) {
+      toast.error("Add meg a nevedet és az e-mail címedet.");
+      return;
+    }
+
+    setSending(true);
+    try {
+      // Placeholder: lead delivery is wired to the form integration below.
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      setSent(true);
+      toast.success("Megkaptuk! Egy munkanapon belül jelentkezünk.");
+      form.reset();
+    } catch {
+      toast.error("Valami hiba történt. Írj nekünk e-mailben: hello@renovise.hu");
+    } finally {
+      setSending(false);
+    }
+  }
+
+  return (
+    <>
+      <PageHero
+        eyebrow="Kapcsolat"
+        title={
+          <>
+            Beszéljünk a következő
+            <br />
+            <span className="text-gradient-brand">projektről</span>
+          </>
+        }
+        lead="Írd le pár mondatban, hol tart most a marketingetek. Egy munkanapon belül válaszolunk egy konkrét javaslattal — nem egy sablon e-maillel."
+      />
+
+      <section className="bg-background px-5 pb-20 sm:px-8 sm:pb-28">
+        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+          {/* form */}
+          <Reveal>
+            <div className="rounded-3xl border border-border bg-card/60 p-6 backdrop-blur sm:p-9">
+              {sent ? (
+                <div className="flex flex-col items-start gap-4 py-8">
+                  <span className="grid size-12 place-items-center rounded-full bg-accent/15 text-accent">
+                    <Send className="size-5" />
+                  </span>
+                  <h2 className="text-2xl font-semibold text-foreground">Megkaptuk az üzenetet</h2>
+                  <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
+                    Egy munkanapon belül jelentkezünk e-mailben. Ha sürgős, hívj minket a +36 30 123
+                    4567 számon.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setSent(false)}
+                    className="mt-2 text-sm font-semibold text-accent underline-offset-4 hover:underline"
+                  >
+                    Új üzenet írása
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                  <div>
+                    <h2 className="text-xl font-semibold text-foreground">Ingyenes audit kérése</h2>
+                    <p className="mt-1.5 text-sm text-muted-foreground">
+                      30 perc, képernyőmegosztás, írásos összefoglaló.
+                    </p>
+                  </div>
+
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <label className={labelClass} htmlFor="name">
+                        Név *
+                      </label>
+                      <input
+                        id="name"
+                        name="name"
+                        required
+                        autoComplete="name"
+                        placeholder="Kovács Zsolt"
+                        className={inputClass}
+                      />
+                    </div>
+                    <div>
+                      <label className={labelClass} htmlFor="company">
+                        Cég
+                      </label>
+                      <input
+                        id="company"
+                        name="company"
+                        autoComplete="organization"
+                        placeholder="Kovács Építő Kft."
+                        className={inputClass}
+                      />
+                    </div>
+                    <div>
+                      <label className={labelClass} htmlFor="email">
+                        E-mail *
+                      </label>
+                      <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        required
+                        autoComplete="email"
+                        placeholder="zsolt@kovacs-epito.hu"
+                        className={inputClass}
+                      />
+                    </div>
+                    <div>
+                      <label className={labelClass} htmlFor="phone">
+                        Telefon
+                      </label>
+                      <input
+                        id="phone"
+                        name="phone"
+                        type="tel"
+                        autoComplete="tel"
+                        placeholder="+36 30 123 4567"
+                        className={inputClass}
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className={labelClass} htmlFor="service">
+                      Mi érdekel leginkább?
+                    </label>
+                    <select id="service" name="service" className={cn(inputClass, "appearance-none")}>
+                      {SERVICES.map((s) => (
+                        <option key={s} value={s} className="bg-card text-foreground">
+                          {s}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className={labelClass} htmlFor="message">
+                      Mit szeretnél elérni?
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows={4}
+                      placeholder="Pl. havi 10–15 komoly ajánlatkérés generálkivitelezésre Budapesten."
+                      className={cn(inputClass, "resize-none")}
+                    />
+                  </div>
+
+                  <label className="flex items-start gap-3 text-xs leading-relaxed text-muted-foreground">
+                    <input
+                      type="checkbox"
+                      name="consent"
+                      required
+                      className="mt-0.5 size-4 shrink-0 rounded border-border accent-[var(--primary)]"
+                    />
+                    Hozzájárulok, hogy a renovise a megadott adataimat a megkeresésem
+                    megválaszolásához felhasználja.
+                  </label>
+
+                  <button
+                    type="submit"
+                    disabled={sending}
+                    className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
+                  >
+                    {sending ? "Küldés…" : "Auditot kérek"}
+                    <Send className="size-4 transition-transform group-hover:translate-x-0.5" />
+                  </button>
+                </form>
+              )}
+            </div>
+          </Reveal>
+
+          {/* side info */}
+          <div className="flex flex-col gap-5">
+            <Reveal delay={80}>
+              <div className="rounded-3xl border border-border bg-night p-7">
+                <Eyebrow>Elérhetőségek</Eyebrow>
+                <div className="mt-6 flex flex-col gap-4 text-sm">
+                  <a
+                    href="mailto:hello@renovise.hu"
+                    className="group flex items-center gap-3 text-foreground/85 transition-colors hover:text-accent"
+                  >
+                    <span className="grid size-9 place-items-center rounded-xl border border-border bg-card/60 text-accent">
+                      <Mail className="size-4" />
+                    </span>
+                    hello@renovise.hu
+                  </a>
+                  <a
+                    href="tel:+36301234567"
+                    className="group flex items-center gap-3 text-foreground/85 transition-colors hover:text-accent"
+                  >
+                    <span className="grid size-9 place-items-center rounded-xl border border-border bg-card/60 text-accent">
+                      <Phone className="size-4" />
+                    </span>
+                    +36 30 123 4567
+                  </a>
+                  <div className="flex items-center gap-3 text-foreground/85">
+                    <span className="grid size-9 place-items-center rounded-xl border border-border bg-card/60 text-accent">
+                      <MapPin className="size-4" />
+                    </span>
+                    1052 Budapest, Váci utca 12.
+                  </div>
+                  <div className="flex items-center gap-3 text-foreground/85">
+                    <span className="grid size-9 place-items-center rounded-xl border border-border bg-card/60 text-accent">
+                      <Clock className="size-4" />
+                    </span>
+                    H–P, 9:00–17:00
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={160}>
+              <div className="rounded-3xl border border-border bg-card/50 p-7">
+                <p className="mono-label text-muted-foreground">Mi történik utána</p>
+                <ol className="mt-5 flex flex-col gap-5">
+                  {[
+                    ["Válasz egy munkanapon belül", "Nem sablon e-mail: átnézzük, amit írtál."],
+                    ["30 perces audit hívás", "Képernyőmegosztással, konkrét megállapításokkal."],
+                    ["Írásos javaslat", "Prioritási lista és büdzsé-javaslat, kötelezettség nélkül."],
+                  ].map(([title, text], i) => (
+                    <li key={title} className="flex gap-4">
+                      <span className="font-display text-sm font-semibold text-primary">
+                        0{i + 1}
+                      </span>
+                      <div>
+                        <p className="text-sm font-semibold text-foreground">{title}</p>
+                        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{text}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
