@@ -94,13 +94,15 @@
   --brand-glow: oklch(0.762 0.128 244);
   --hairline: oklch(0.205 0.028 264 / 12%);
 
-  /* Brand gradient: light electric blue -> brand primary -> pale sky blue */
-  --grad-from: oklch(72% 0.19 255);
-  --grad-to: oklch(85% 0.12 255);
+  /* Headline gradient: light falls from the top of the letters into brand blue.
+     Vertical, not horizontal — no muddy mid-blue band, reads like polished metal. */
+  --grad-from: oklch(0.968 0.028 244);
+  --grad-mid: oklch(0.828 0.108 246);
+  --grad-to: oklch(0.648 0.176 259);
   --gradient-brand: linear-gradient(
-    90deg,
+    172deg,
     var(--grad-from) 0%,
-    var(--primary) 50%,
+    var(--grad-mid) 54%,
     var(--grad-to) 100%
   );
   --gradient-hero:
@@ -179,6 +181,7 @@
   -webkit-text-fill-color: transparent;
   color: transparent;
   display: inline-block;
+  filter: drop-shadow(0 12px 38px color-mix(in oklab, var(--primary) 38%, transparent));
 }
 
 @utility mono-label {

@@ -273,7 +273,7 @@ function ServicesPage() {
                           <item.icon className="size-5" />
                         </span>
                         <div className="min-w-0">
-                          <h3 className="text-lg font-semibold text-foreground sm:text-xl">
+                          <h3 className="text-xl leading-snug font-semibold text-foreground sm:text-2xl">
                             {item.title}
                           </h3>
                           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
