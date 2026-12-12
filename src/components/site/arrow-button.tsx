@@ -11,7 +11,7 @@ const variants: Record<Variant, string> = {
   ghost: "text-foreground hover:text-accent",
   ink: "gradient-ink text-paper",
   /* Secondary action on the light paper sections: white surface, hairline edge. */
-  secondary: "button-secondary hover:-translate-y-0.5",
+  secondary: "button-secondary",
 };
 
 const base =
