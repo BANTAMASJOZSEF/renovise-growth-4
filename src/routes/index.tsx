@@ -227,7 +227,7 @@ function HomePage() {
         <div className="pointer-events-none absolute inset-0 dot-grid opacity-25" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-background" />
 
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="relative shell">
           <div className="mx-auto max-w-3xl text-center">
             <Reveal>
               <Eyebrow>Építőipari marketing specialista</Eyebrow>

@@ -27,7 +27,7 @@ export function SiteFooter() {
   return (
     <footer className="relative overflow-hidden border-t border-border bg-night">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/60 to-transparent" />
-      <div className="mx-auto max-w-7xl px-5 pt-16 sm:px-8">
+      <div className="shell pt-16">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
           <div>
             <Logo className="h-7" />
@@ -106,12 +106,12 @@ export function SiteFooter() {
 
       <div
         aria-hidden
-        className="pointer-events-none select-none px-5 pb-2 sm:px-8"
+        className="pointer-events-none select-none pb-2"
         style={{
           maskImage: "linear-gradient(to bottom, black 10%, transparent 92%)",
         }}
       >
-        <div className="mx-auto max-w-7xl">
+        <div className="shell">
           <span className="block bg-linear-to-b from-foreground/12 to-foreground/0 bg-clip-text font-display text-[18vw] leading-[0.78] font-semibold tracking-tighter text-transparent">
             renovise
           </span>

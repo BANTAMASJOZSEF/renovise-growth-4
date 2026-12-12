@@ -184,6 +184,22 @@
   font-weight: 500;
 }
 
+/* Single page container. Every section, hero, header and footer uses this so
+   the content column is exactly 1280px wide with matching gutters. */
+.shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 82.5rem; /* 1280px content + 2 × 20px gutter */
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 40rem) {
+  .shell {
+    max-width: 84rem; /* 1280px content + 2 × 32px gutter */
+    padding-inline: 2rem;
+  }
+}
+
 @utility ring-hairline {
   box-shadow: inset 0 0 0 1px var(--border);
 }

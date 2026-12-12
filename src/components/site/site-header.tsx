@@ -37,7 +37,7 @@ export function SiteHeader() {
           : "border-b border-transparent bg-transparent",
       )}
     >
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+      <div className="flex h-18 shell items-center justify-between gap-6">
         <Link to="/" aria-label="renovise — kezdőlap" className="shrink-0">
           <Logo className="h-6 sm:h-7" />
         </Link>
@@ -78,7 +78,7 @@ export function SiteHeader() {
           open ? "max-h-96 border-t opacity-100" : "max-h-0 opacity-0",
         )}
       >
-        <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4 sm:px-8">
+        <nav className="flex flex-col gap-1 shell py-4">
           {NAV.map((item) => (
             <Link
               key={item.to}
