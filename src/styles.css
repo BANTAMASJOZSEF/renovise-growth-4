@@ -94,8 +94,15 @@
   --brand-glow: oklch(0.762 0.128 244);
   --hairline: oklch(0.205 0.028 264 / 12%);
 
-  /* Vivid solid-cyan/electric-blue to bright sky blue gradient matching user reference image */
-  --gradient-brand: linear-gradient(90deg, #3b82f6 0%, #0ea5e9 45%, #38bdf8 100%);
+  /* Brand gradient: light electric blue -> brand primary -> pale sky blue */
+  --grad-from: oklch(72% 0.19 255);
+  --grad-to: oklch(85% 0.12 255);
+  --gradient-brand: linear-gradient(
+    90deg,
+    var(--grad-from) 0%,
+    var(--primary) 50%,
+    var(--grad-to) 100%
+  );
   --gradient-hero:
     radial-gradient(
       110% 80% at 50% -10%,
