@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Clock, Mail, MapPin, Phone, Send } from "lucide-react";
+import { Check, Clock, Mail, MapPin, Phone, Send } from "lucide-react";
 import { toast } from "sonner";
 
 import { Reveal } from "@/components/site/reveal";
@@ -224,15 +224,23 @@ function ContactPage() {
                         />
                       </div>
 
-                      <label className="flex items-start gap-3 text-xs leading-relaxed text-muted-foreground">
-                        <input
-                          type="checkbox"
-                          name="consent"
-                          required
-                          className="mt-0.5 size-4 shrink-0 rounded border-border accent-[var(--primary)]"
-                        />
-                        Hozzájárulok, hogy a renovise a megadott adataimat a megkeresésem
-                        megválaszolásához felhasználja.
+                      <label className="group flex cursor-pointer items-start gap-3.5 rounded-xl border border-border bg-background/40 p-4 transition-colors duration-200 hover:border-primary/40 hover:bg-background/70 has-[:checked]:border-primary/50 has-[:checked]:bg-primary/10">
+                        <span className="relative mt-0.5 grid size-5 shrink-0 place-items-center">
+                          <input
+                            type="checkbox"
+                            name="consent"
+                            required
+                            className="peer absolute inset-0 size-5 cursor-pointer appearance-none rounded-md border border-border bg-background/80 transition-all duration-200 checked:border-primary checked:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/45 focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+                          />
+                          <Check
+                            className="pointer-events-none size-3.5 scale-50 text-primary-foreground opacity-0 transition-all duration-200 peer-checked:scale-100 peer-checked:opacity-100"
+                            strokeWidth={3.5}
+                          />
+                        </span>
+                        <span className="text-xs leading-relaxed text-muted-foreground transition-colors duration-200 group-hover:text-foreground/80">
+                          Hozzájárulok, hogy a renovise a megadott adataimat a megkeresésem
+                          megválaszolásához felhasználja.
+                        </span>
                       </label>
 
                       <button
