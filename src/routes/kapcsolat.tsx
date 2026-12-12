@@ -220,7 +220,7 @@ function ContactPage() {
                   <button
                     type="submit"
                     disabled={sending}
-                    className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
+                    className="group gradient-button inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-colors disabled:opacity-60"
                   >
                     {sending ? "Küldés…" : "Auditot kérek"}
                     <Send className="size-4 transition-transform group-hover:translate-x-0.5" />

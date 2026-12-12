@@ -28,7 +28,7 @@ function NotFoundComponent() {
         <div className="mt-7">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            className="gradient-button inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors"
           >
             Vissza a kezdőlapra
           </Link>
@@ -60,7 +60,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            className="gradient-button inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors"
           >
             Újrapróbálás
           </button>

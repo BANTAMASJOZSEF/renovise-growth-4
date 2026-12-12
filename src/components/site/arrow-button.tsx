@@ -6,11 +6,10 @@ import { cn } from "@/lib/utils";
 type Variant = "primary" | "outline" | "ghost" | "ink";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_18px_40px_-22px_var(--primary)]",
+  primary: "gradient-button text-primary-foreground",
   outline: "border border-border bg-card/40 text-foreground hover:bg-card/80 backdrop-blur",
   ghost: "text-foreground hover:text-accent",
-  ink: "bg-paper-foreground text-paper hover:bg-paper-foreground/90",
+  ink: "gradient-ink text-paper",
 };
 
 const base =

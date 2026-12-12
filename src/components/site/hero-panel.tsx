@@ -113,7 +113,7 @@ export function HeroPanel() {
               Budapest, XI. ker. · 120 m² tetőcsere, 2 héten belül.
             </p>
             <div className="mt-4 flex gap-2">
-              <span className="flex-1 rounded-full bg-primary py-2 text-center text-xs font-semibold text-primary-foreground">
+              <span className="gradient-button flex-1 rounded-full py-2 text-center text-xs font-semibold text-primary-foreground">
                 Visszahívás
               </span>
               <span className="flex-1 rounded-full border border-border py-2 text-center text-xs font-semibold text-foreground">
