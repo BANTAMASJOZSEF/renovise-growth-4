@@ -56,7 +56,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <ArrowButton to="/kapcsolat" variant="primary" className="px-5 py-2.5">
+          <ArrowButton to="/kapcsolat" variant="primary">
             Ingyenes audit
           </ArrowButton>
         </div>

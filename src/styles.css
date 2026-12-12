@@ -94,15 +94,14 @@
   --brand-glow: oklch(0.762 0.128 244);
   --hairline: oklch(0.205 0.028 264 / 12%);
 
-  /* Headline gradient: light falls from the top of the letters into brand blue.
-     Vertical, not horizontal — no muddy mid-blue band, reads like polished metal. */
-  --grad-from: oklch(0.968 0.028 244);
-  --grad-mid: oklch(0.828 0.108 246);
-  --grad-to: oklch(0.648 0.176 259);
+  /* Headline gradient: deep brand blue on the left, ice-light on the right. */
+  --grad-from: oklch(0.6 0.19 262); /* deep — left edge */
+  --grad-mid: oklch(0.795 0.125 249);
+  --grad-to: oklch(0.962 0.032 240); /* light — right edge */
   --gradient-brand: linear-gradient(
-    172deg,
+    90deg,
     var(--grad-from) 0%,
-    var(--grad-mid) 54%,
+    var(--grad-mid) 55%,
     var(--grad-to) 100%
   );
 
