@@ -94,12 +94,8 @@
   --brand-glow: oklch(0.762 0.128 244);
   --hairline: oklch(0.205 0.028 264 / 12%);
 
-  --gradient-brand: linear-gradient(
-    135deg,
-    var(--brand-deep) 0%,
-    var(--primary) 48%,
-    var(--brand-glow) 100%
-  );
+  /* Vivid solid-cyan/electric-blue to bright sky blue gradient matching user reference image */
+  --gradient-brand: linear-gradient(90deg, #3b82f6 0%, #0ea5e9 45%, #38bdf8 100%);
   --gradient-hero:
     radial-gradient(
       110% 80% at 50% -10%,
@@ -173,7 +169,9 @@
   background: var(--gradient-brand);
   -webkit-background-clip: text;
   background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: transparent;
+  display: inline-block;
 }
 
 @utility mono-label {

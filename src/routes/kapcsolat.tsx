@@ -282,12 +282,14 @@ function ContactPage() {
                       "Prioritási lista és büdzsé-javaslat, kötelezettség nélkül.",
                     ],
                   ].map(([title, text], i) => (
-                    <li key={title} className="flex gap-4">
-                      <span className="font-display text-sm font-semibold text-primary">
+                    <li key={title} className="flex items-start gap-4">
+                      <span className="font-mono text-xs font-bold tracking-wider text-primary pt-0.5 shrink-0 w-6">
                         0{i + 1}
                       </span>
-                      <div>
-                        <p className="text-sm font-semibold text-foreground">{title}</p>
+                      <div className="flex-1">
+                        <p className="text-sm font-semibold text-foreground leading-snug">
+                          {title}
+                        </p>
                         <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{text}</p>
                       </div>
                     </li>
