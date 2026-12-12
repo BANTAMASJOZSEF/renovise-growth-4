@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as EsettanulmanyokRouteImport } from './routes/esettanulmanyok'
+import { Route as KapcsolatRouteImport } from './routes/kapcsolat'
+import { Route as RolunkRouteImport } from './routes/rolunk'
 import { Route as SzolgaltatasokRouteImport } from './routes/szolgaltatasok'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +25,16 @@ const EsettanulmanyokRoute = EsettanulmanyokRouteImport.update({
   path: '/esettanulmanyok',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KapcsolatRoute = KapcsolatRouteImport.update({
+  id: '/kapcsolat',
+  path: '/kapcsolat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RolunkRoute = RolunkRouteImport.update({
+  id: '/rolunk',
+  path: '/rolunk',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SzolgaltatasokRoute = SzolgaltatasokRouteImport.update({
   id: '/szolgaltatasok',
   path: '/szolgaltatasok',
@@ -32,30 +44,45 @@ const SzolgaltatasokRoute = SzolgaltatasokRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/esettanulmanyok': typeof EsettanulmanyokRoute
+  '/kapcsolat': typeof KapcsolatRoute
+  '/rolunk': typeof RolunkRoute
   '/szolgaltatasok': typeof SzolgaltatasokRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/esettanulmanyok': typeof EsettanulmanyokRoute
+  '/kapcsolat': typeof KapcsolatRoute
+  '/rolunk': typeof RolunkRoute
   '/szolgaltatasok': typeof SzolgaltatasokRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/esettanulmanyok': typeof EsettanulmanyokRoute
+  '/kapcsolat': typeof KapcsolatRoute
+  '/rolunk': typeof RolunkRoute
   '/szolgaltatasok': typeof SzolgaltatasokRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/esettanulmanyok' | '/szolgaltatasok'
+  fullPaths:
+    '/' | '/esettanulmanyok' | '/kapcsolat' | '/rolunk' | '/szolgaltatasok'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/esettanulmanyok' | '/szolgaltatasok'
-  id: '__root__' | '/' | '/esettanulmanyok' | '/szolgaltatasok'
+  to: '/' | '/esettanulmanyok' | '/kapcsolat' | '/rolunk' | '/szolgaltatasok'
+  id:
+    | '__root__'
+    | '/'
+    | '/esettanulmanyok'
+    | '/kapcsolat'
+    | '/rolunk'
+    | '/szolgaltatasok'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   EsettanulmanyokRoute: typeof EsettanulmanyokRoute
+  KapcsolatRoute: typeof KapcsolatRoute
+  RolunkRoute: typeof RolunkRoute
   SzolgaltatasokRoute: typeof SzolgaltatasokRoute
 }
 
@@ -75,6 +102,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EsettanulmanyokRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/kapcsolat': {
+      id: '/kapcsolat'
+      path: '/kapcsolat'
+      fullPath: '/kapcsolat'
+      preLoaderRoute: typeof KapcsolatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rolunk': {
+      id: '/rolunk'
+      path: '/rolunk'
+      fullPath: '/rolunk'
+      preLoaderRoute: typeof RolunkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/szolgaltatasok': {
       id: '/szolgaltatasok'
       path: '/szolgaltatasok'
@@ -88,6 +129,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   EsettanulmanyokRoute: EsettanulmanyokRoute,
+  KapcsolatRoute: KapcsolatRoute,
+  RolunkRoute: RolunkRoute,
   SzolgaltatasokRoute: SzolgaltatasokRoute,
 }
 export const routeTree = rootRouteImport

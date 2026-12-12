@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Clock, Mail, MapPin, Phone, Send } from "lucide-react";
 import { toast } from "sonner";
@@ -20,7 +20,8 @@ export const Route = createFileRoute("/kapcsolat")({
       { property: "og:title", content: "Kapcsolat — renovise" },
       {
         property: "og:description",
-        content: "Ingyenes audit: hirdetés, weboldal, funnel és leadkezelés átnézése 30 perc alatt.",
+        content:
+          "Ingyenes audit: hirdetés, weboldal, funnel és leadkezelés átnézése 30 perc alatt.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -50,7 +51,7 @@ function ContactPage() {
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
@@ -179,7 +180,11 @@ function ContactPage() {
                     <label className={labelClass} htmlFor="service">
                       Mi érdekel leginkább?
                     </label>
-                    <select id="service" name="service" className={cn(inputClass, "appearance-none")}>
+                    <select
+                      id="service"
+                      name="service"
+                      className={cn(inputClass, "appearance-none")}
+                    >
                       {SERVICES.map((s) => (
                         <option key={s} value={s} className="bg-card text-foreground">
                           {s}
@@ -272,7 +277,10 @@ function ContactPage() {
                   {[
                     ["Válasz egy munkanapon belül", "Nem sablon e-mail: átnézzük, amit írtál."],
                     ["30 perces audit hívás", "Képernyőmegosztással, konkrét megállapításokkal."],
-                    ["Írásos javaslat", "Prioritási lista és büdzsé-javaslat, kötelezettség nélkül."],
+                    [
+                      "Írásos javaslat",
+                      "Prioritási lista és büdzsé-javaslat, kötelezettség nélkül.",
+                    ],
                   ].map(([title, text], i) => (
                     <li key={title} className="flex gap-4">
                       <span className="font-display text-sm font-semibold text-primary">

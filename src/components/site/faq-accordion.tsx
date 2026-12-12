@@ -4,7 +4,13 @@ import { cn } from "@/lib/utils";
 
 export type FaqItem = { q: string; a: string };
 
-export function FaqAccordion({ items, tone = "ink" }: { items: FaqItem[]; tone?: "ink" | "light" }) {
+export function FaqAccordion({
+  items,
+  tone = "ink",
+}: {
+  items: FaqItem[];
+  tone?: "ink" | "light";
+}) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
@@ -16,9 +22,7 @@ export function FaqAccordion({ items, tone = "ink" }: { items: FaqItem[]; tone?:
             key={item.q}
             className={cn(
               "overflow-hidden rounded-2xl border transition-colors",
-              tone === "ink"
-                ? "border-hairline bg-paper"
-                : "border-border bg-card/50",
+              tone === "ink" ? "border-hairline bg-paper" : "border-border bg-card/50",
               isOpen && (tone === "ink" ? "bg-paper" : "bg-card/80"),
             )}
           >

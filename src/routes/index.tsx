@@ -37,6 +37,35 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          name: "renovise",
+          description:
+            "Építőipari cégek marketing ügynöksége: Google- és Facebook-hirdetés, weboldal, funnel, CRM és automatizált utánkövetés.",
+          areaServed: "HU",
+          email: "hello@renovise.hu",
+          telephone: "+36 30 123 4567",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Váci utca 12.",
+            postalCode: "1052",
+            addressLocality: "Budapest",
+            addressCountry: "HU",
+          },
+          knowsAbout: [
+            "Építőipari marketing",
+            "Google Ads",
+            "Facebook Ads",
+            "CRM",
+            "Marketing automatizálás",
+          ],
+        }),
+      },
+    ],
   }),
   component: HomePage,
 });
@@ -117,7 +146,8 @@ const CASES = [
     client: "Kovács Építő Kft.",
     tag: "Generálkivitelezés · Budapest",
     title: "3,1× több ajánlatkérés 90 nap alatt",
-    image: "https://vibe.filesafe.space/1797115214266089135/assets/9275de11-431b-4f11-a7bf-78b16ec1a408.png",
+    image:
+      "https://vibe.filesafe.space/1797115214266089135/assets/9275de11-431b-4f11-a7bf-78b16ec1a408.png",
     stats: [
       ["3,1×", "több ajánlatkérés"],
       ["1 850 Ft", "költség / lead"],
@@ -128,7 +158,8 @@ const CASES = [
     client: "Tetőlux",
     tag: "Tetőfedés · országos",
     title: "Országos lefedettség helyi költségen",
-    image: "https://vibe.filesafe.space/1797115214266089135/assets/18b66796-6d5b-441f-aada-31be29c6710c.png",
+    image:
+      "https://vibe.filesafe.space/1797115214266089135/assets/18b66796-6d5b-441f-aada-31be29c6710c.png",
     stats: [
       ["−38%", "költség / lead"],
       ["4,2%", "kattintási arány"],
@@ -139,7 +170,8 @@ const CASES = [
     client: "Stonework",
     tag: "Homlokzat & felújítás",
     title: "Az utánkövetés lett a legjobb értékesítő",
-    image: "https://vibe.filesafe.space/1797115214266089135/assets/218ee772-6d2d-4b39-953a-0aa70eae8eb5.png",
+    image:
+      "https://vibe.filesafe.space/1797115214266089135/assets/218ee772-6d2d-4b39-953a-0aa70eae8eb5.png",
     stats: [
       ["+27%", "zárási arány"],
       ["0", "elveszett lead"],
@@ -210,7 +242,10 @@ function HomePage() {
     <>
       {/* ---------------- HERO ---------------- */}
       <section className="relative overflow-hidden bg-night pt-32 pb-16 sm:pt-40 sm:pb-24">
-        <div className="pointer-events-none absolute inset-0" style={{ background: "var(--gradient-hero)" }} />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{ background: "var(--gradient-hero)" }}
+        />
         <div className="pointer-events-none absolute inset-0 dot-grid opacity-25" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-background" />
 
@@ -285,8 +320,8 @@ function HomePage() {
             <Reveal delay={100}>
               <p className="max-w-lg text-base leading-relaxed text-muted-foreground lg:pb-2">
                 Nem külön szolgáltatásokat adunk el, hanem egy gépezetet: a hirdetés elviszi a
-                látogatót az oldalra, az űrlap leadet csinál belőle, a CRM és az automatizálás
-                pedig addig dolgozik, amíg szerződés nem lesz.
+                látogatót az oldalra, az űrlap leadet csinál belőle, a CRM és az automatizálás pedig
+                addig dolgozik, amíg szerződés nem lesz.
               </p>
             </Reveal>
           </div>
@@ -460,7 +495,10 @@ function HomePage() {
 
       {/* ---------------- TRUST ---------------- */}
       <section className="relative overflow-hidden bg-night px-5 py-20 sm:px-8 sm:py-28">
-        <div className="pointer-events-none absolute inset-0" style={{ background: "var(--gradient-hero)" }} />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{ background: "var(--gradient-hero)" }}
+        />
         <div className="relative mx-auto max-w-7xl">
           <div className="mx-auto max-w-2xl text-center">
             <Reveal>
@@ -504,14 +542,20 @@ function HomePage() {
 
           <Reveal className="mt-10">
             <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-t border-border pt-8">
-              {["Google Ads Partner", "Meta Business Partner", "Átlagos CPL −31%", "98% ügyfélmegtartás"].map(
-                (item) => (
-                  <span key={item} className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-                    <ArrowUpRight className="size-3.5 text-accent" />
-                    {item}
-                  </span>
-                ),
-              )}
+              {[
+                "Google Ads Partner",
+                "Meta Business Partner",
+                "Átlagos CPL −31%",
+                "98% ügyfélmegtartás",
+              ].map((item) => (
+                <span
+                  key={item}
+                  className="inline-flex items-center gap-2 text-sm text-muted-foreground"
+                >
+                  <ArrowUpRight className="size-3.5 text-accent" />
+                  {item}
+                </span>
+              ))}
             </div>
           </Reveal>
         </div>

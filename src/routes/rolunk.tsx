@@ -19,7 +19,8 @@ export const Route = createFileRoute("/rolunk")({
       { property: "og:title", content: "Rólunk — renovise" },
       {
         property: "og:description",
-        content: "Építőipari fókuszú marketing ügynökség: hirdetés, weboldal, funnel, CRM, automatizálás.",
+        content:
+          "Építőipari fókuszú marketing ügynökség: hirdetés, weboldal, funnel, CRM, automatizálás.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -93,8 +94,9 @@ function AboutPage() {
             <div className="mt-6 flex flex-col gap-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
               <p>
                 Egy generálkivitelező ügyfélnél láttuk először, mennyi pénz megy el a semmire: havi
-                400 000 Ft hirdetés, 60 beérkező ajánlatkérés, és ebből 11-re válaszoltak. Nem azért,
-                mert nem érdekelte őket — hanem mert nem volt rendszer, ami emlékeztette volna őket.
+                400 000 Ft hirdetés, 60 beérkező ajánlatkérés, és ebből 11-re válaszoltak. Nem
+                azért, mert nem érdekelte őket — hanem mert nem volt rendszer, ami emlékeztette
+                volna őket.
               </p>
               <p>
                 Ez a felismerés lett a renovise alapja. Nem hirdetéskezelő cég vagyunk, hanem
@@ -103,8 +105,8 @@ function AboutPage() {
               </p>
               <p>
                 Ma 30+ építőipari céggel dolgozunk, jellemzően 5–50 fős vállalkozásokkal. A legtöbb
-                ügyfelünk az első három hónap után a hirdetési büdzséjét is növeli — mert végre látja,
-                mi térül meg.
+                ügyfelünk az első három hónap után a hirdetési büdzséjét is növeli — mert végre
+                látja, mi térül meg.
               </p>
             </div>
           </Reveal>
