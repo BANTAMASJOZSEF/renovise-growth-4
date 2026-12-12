@@ -140,6 +140,8 @@
   --shadow-card: 0 24px 60px -32px oklch(0.1 0.03 264 / 0.55);
   /* Focal card (contact form): quiet elevation only — no brand glow. */
   --shadow-panel: 0 24px 60px -34px oklch(0.1 0.03 264 / 0.7);
+  /* Small lift for secondary buttons sitting on the light paper sections. */
+  --shadow-quiet: 0 10px 22px -16px oklch(0.1 0.03 264 / 0.6);
 }
 
 @layer base {
@@ -267,6 +269,10 @@
 /* Focal card: the contact form is the one element that should pull the eye. */
 @utility shadow-panel {
   box-shadow: var(--shadow-panel);
+}
+
+@utility shadow-quiet {
+  box-shadow: var(--shadow-quiet);
 }
 
 @utility glass-card {

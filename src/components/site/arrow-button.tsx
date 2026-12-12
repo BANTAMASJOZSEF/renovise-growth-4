@@ -3,13 +3,16 @@ import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "outline" | "ghost" | "ink";
+type Variant = "primary" | "outline" | "ghost" | "ink" | "paper";
 
 const variants: Record<Variant, string> = {
   primary: "gradient-button text-primary-foreground",
   outline: "border border-border bg-card/40 text-foreground hover:bg-card/80 backdrop-blur",
   ghost: "text-foreground hover:text-accent",
   ink: "gradient-ink text-paper",
+  /* Secondary action on the light paper sections: readable, brand-tinted. */
+  paper:
+    "shadow-quiet border border-brand-deep/35 bg-brand-deep/[0.08] text-brand-deep hover:-translate-y-0.5 hover:border-brand-deep/60 hover:bg-brand-deep/[0.14]",
 };
 
 const base =
