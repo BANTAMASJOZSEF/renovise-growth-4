@@ -1,17 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import {
-  ArrowUpRight,
-  ClipboardList,
-  Database,
-  Filter,
-  Mail,
-  Megaphone,
-  MonitorSmartphone,
-  Search,
-  ShieldCheck,
-  Target,
-  Workflow,
-} from "lucide-react";
+import { Link, createFileRoute } from "@tanstack/react-router";
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
 
 import { ArrowButton } from "@/components/site/arrow-button";
 import { CtaSection } from "@/components/site/cta-section";
@@ -19,6 +7,7 @@ import { Eyebrow } from "@/components/site/eyebrow";
 import { FaqAccordion, type FaqItem } from "@/components/site/faq-accordion";
 import { HeroPanel } from "@/components/site/hero-panel";
 import { Reveal } from "@/components/site/reveal";
+import { SERVICES } from "@/lib/services";
 
 const OG_IMAGE =
   "https://vibe.filesafe.space/1797115214266089135/assets/f13b0636-30b3-466b-a1a0-eceb5969b11d.png";
@@ -119,54 +108,6 @@ export const Route = createFileRoute("/")({
   }),
   component: HomePage,
 });
-
-const SERVICES = [
-  {
-    icon: Target,
-    title: "Marketing stratégia",
-    text: "Pozicionálás, célpiac és üzenet építőipari cégeknek. 90 napos terv, nem 90 oldalas dokumentum.",
-  },
-  {
-    icon: Search,
-    title: "Google hirdetéskezelés",
-    text: "Keresési és Performance Max kampányok, település- és szolgáltatás-szintű célzással.",
-  },
-  {
-    icon: Megaphone,
-    title: "Facebook & Instagram",
-    text: "Lead-kampányok munkafotókkal, referenciákkal és ajánlatkérő űrlapokkal.",
-  },
-  {
-    icon: MonitorSmartphone,
-    title: "Weboldal készítés",
-    text: "Gyors, mobil-first oldal, ami referenciát mutat, bizalmat épít és ajánlatot kér.",
-  },
-  {
-    icon: Filter,
-    title: "Funnel & landing page",
-    text: "Egy ajánlat, egy oldal, egy gomb. Konverzióra tervezve, nem díszítésre.",
-  },
-  {
-    icon: ClipboardList,
-    title: "Űrlapok & lead capture",
-    text: "Okos űrlapok, azonnali értesítés, spam-szűrés és forrás-követés.",
-  },
-  {
-    icon: Database,
-    title: "CRM rendszer",
-    text: "Minden ajánlatkérés egy helyen, pipeline-mal, emlékeztetőkkel és riportokkal.",
-  },
-  {
-    icon: Workflow,
-    title: "Automatizálás",
-    text: "Automatikus e-mail, SMS és visszahívás-emlékeztető — hogy egy lead se hűljön ki.",
-  },
-  {
-    icon: Mail,
-    title: "Email marketing",
-    text: "Korábbi ügyfelek, szezonális ajánlatok és referencia-kampányok, amik újra hoznak munkát.",
-  },
-];
 
 const STEPS = [
   {
@@ -315,8 +256,12 @@ function HomePage() {
 
           <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((service, i) => (
-              <Reveal key={service.title} delay={i * 40}>
-                <article className="group relative h-full bg-background p-7 transition-colors duration-300 hover:bg-card/60">
+              <Reveal key={service.slug} delay={i * 40}>
+                <Link
+                  to="/szolgaltatasok/$slug"
+                  params={{ slug: service.slug }}
+                  className="group relative flex h-full flex-col bg-background p-7 transition-colors duration-300 hover:bg-card/60"
+                >
                   <div className="flex items-start justify-between">
                     <span className="grid size-11 place-items-center rounded-xl border border-border bg-card/70 text-accent transition-colors duration-300 group-hover:border-primary/40 group-hover:bg-primary/10">
                       <service.icon className="size-5" />
@@ -325,11 +270,15 @@ function HomePage() {
                       {String(i + 1).padStart(2, "0")}
                     </span>
                   </div>
-                  <h3 className="mt-6 text-lg font-semibold text-foreground">{service.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                    {service.text}
+                  <h3 className="mt-6 text-lg font-semibold text-foreground">{service.name}</h3>
+                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground">
+                    {service.cardText}
                   </p>
-                </article>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+                    Részletek
+                    <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </Link>
               </Reveal>
             ))}
           </div>

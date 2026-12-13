@@ -14,6 +14,8 @@ import { Route as FolyamatRouteImport } from './routes/folyamat'
 import { Route as KapcsolatRouteImport } from './routes/kapcsolat'
 import { Route as RolunkRouteImport } from './routes/rolunk'
 import { Route as SzolgaltatasokRouteImport } from './routes/szolgaltatasok'
+import { Route as SzolgaltatasokIndexRouteImport } from './routes/szolgaltatasok.index'
+import { Route as SzolgaltatasokSlugRouteImport } from './routes/szolgaltatasok.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,20 +42,33 @@ const SzolgaltatasokRoute = SzolgaltatasokRouteImport.update({
   path: '/szolgaltatasok',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SzolgaltatasokIndexRoute = SzolgaltatasokIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SzolgaltatasokRoute,
+} as any)
+const SzolgaltatasokSlugRoute = SzolgaltatasokSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => SzolgaltatasokRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/folyamat': typeof FolyamatRoute
   '/kapcsolat': typeof KapcsolatRoute
   '/rolunk': typeof RolunkRoute
-  '/szolgaltatasok': typeof SzolgaltatasokRoute
+  '/szolgaltatasok': typeof SzolgaltatasokRouteWithChildren
+  '/szolgaltatasok/$slug': typeof SzolgaltatasokSlugRoute
+  '/szolgaltatasok/': typeof SzolgaltatasokIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/folyamat': typeof FolyamatRoute
   '/kapcsolat': typeof KapcsolatRoute
   '/rolunk': typeof RolunkRoute
-  '/szolgaltatasok': typeof SzolgaltatasokRoute
+  '/szolgaltatasok/$slug': typeof SzolgaltatasokSlugRoute
+  '/szolgaltatasok': typeof SzolgaltatasokIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -61,13 +76,28 @@ export interface FileRoutesById {
   '/folyamat': typeof FolyamatRoute
   '/kapcsolat': typeof KapcsolatRoute
   '/rolunk': typeof RolunkRoute
-  '/szolgaltatasok': typeof SzolgaltatasokRoute
+  '/szolgaltatasok': typeof SzolgaltatasokRouteWithChildren
+  '/szolgaltatasok/$slug': typeof SzolgaltatasokSlugRoute
+  '/szolgaltatasok/': typeof SzolgaltatasokIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/folyamat' | '/kapcsolat' | '/rolunk' | '/szolgaltatasok'
+  fullPaths:
+    | '/'
+    | '/folyamat'
+    | '/kapcsolat'
+    | '/rolunk'
+    | '/szolgaltatasok'
+    | '/szolgaltatasok/$slug'
+    | '/szolgaltatasok/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/folyamat' | '/kapcsolat' | '/rolunk' | '/szolgaltatasok'
+  to:
+    | '/'
+    | '/folyamat'
+    | '/kapcsolat'
+    | '/rolunk'
+    | '/szolgaltatasok/$slug'
+    | '/szolgaltatasok'
   id:
     | '__root__'
     | '/'
@@ -75,6 +105,8 @@ export interface FileRouteTypes {
     | '/kapcsolat'
     | '/rolunk'
     | '/szolgaltatasok'
+    | '/szolgaltatasok/$slug'
+    | '/szolgaltatasok/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -82,7 +114,7 @@ export interface RootRouteChildren {
   FolyamatRoute: typeof FolyamatRoute
   KapcsolatRoute: typeof KapcsolatRoute
   RolunkRoute: typeof RolunkRoute
-  SzolgaltatasokRoute: typeof SzolgaltatasokRoute
+  SzolgaltatasokRoute: typeof SzolgaltatasokRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -122,15 +154,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SzolgaltatasokRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/szolgaltatasok/': {
+      id: '/szolgaltatasok/'
+      path: '/'
+      fullPath: '/szolgaltatasok/'
+      preLoaderRoute: typeof SzolgaltatasokIndexRouteImport
+      parentRoute: typeof SzolgaltatasokRoute
+    }
+    '/szolgaltatasok/$slug': {
+      id: '/szolgaltatasok/$slug'
+      path: '/$slug'
+      fullPath: '/szolgaltatasok/$slug'
+      preLoaderRoute: typeof SzolgaltatasokSlugRouteImport
+      parentRoute: typeof SzolgaltatasokRoute
+    }
   }
 }
+
+interface SzolgaltatasokRouteChildren {
+  SzolgaltatasokSlugRoute: typeof SzolgaltatasokSlugRoute
+  SzolgaltatasokIndexRoute: typeof SzolgaltatasokIndexRoute
+}
+
+const SzolgaltatasokRouteChildren: SzolgaltatasokRouteChildren = {
+  SzolgaltatasokSlugRoute: SzolgaltatasokSlugRoute,
+  SzolgaltatasokIndexRoute: SzolgaltatasokIndexRoute,
+}
+
+const SzolgaltatasokRouteWithChildren = SzolgaltatasokRoute._addFileChildren(
+  SzolgaltatasokRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FolyamatRoute: FolyamatRoute,
   KapcsolatRoute: KapcsolatRoute,
   RolunkRoute: RolunkRoute,
-  SzolgaltatasokRoute: SzolgaltatasokRoute,
+  SzolgaltatasokRoute: SzolgaltatasokRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
