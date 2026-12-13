@@ -339,8 +339,8 @@ function ServicesPage() {
                     <h3
                       className={
                         pkg.featured
-                          ? "text-xl font-semibold text-foreground"
-                          : "text-xl font-semibold text-paper-foreground"
+                          ? "text-2xl leading-tight font-semibold text-foreground sm:text-3xl"
+                          : "text-2xl leading-tight font-semibold text-paper-foreground sm:text-3xl"
                       }
                     >
                       {pkg.name}
