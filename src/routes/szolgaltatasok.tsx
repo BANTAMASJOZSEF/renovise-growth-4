@@ -323,47 +323,66 @@ function ServicesPage() {
                 <div
                   className={
                     pkg.featured
-                      ? "relative flex h-full flex-col overflow-hidden rounded-3xl border border-primary/30 bg-night p-7 text-foreground shadow-[var(--shadow-elegant)]"
-                      : "relative flex h-full flex-col rounded-3xl border border-hairline bg-paper p-7"
+                      ? "relative flex h-full flex-col overflow-hidden rounded-3xl border border-primary/30 bg-night p-7 text-foreground shadow-[var(--shadow-elegant)] sm:p-9"
+                      : "relative flex h-full flex-col rounded-3xl border border-hairline bg-paper p-7 sm:p-9"
                   }
                 >
                   {pkg.featured ? (
                     <div className="pointer-events-none absolute inset-0 aurora opacity-30" />
                   ) : null}
                   <div className="relative flex flex-1 flex-col">
-                    {pkg.featured ? (
-                      <span className="mono-label mb-3 inline-flex w-fit rounded-full bg-primary px-2.5 py-1 text-primary-foreground">
-                        Legnépszerűbb
+                    <div className="flex items-center justify-between gap-3">
+                      <span
+                        className={
+                          pkg.featured ? "mono-label text-accent" : "mono-label text-ink-muted"
+                        }
+                      >
+                        {String(i + 1).padStart(2, "0")} · Csomag
                       </span>
-                    ) : null}
+                      {pkg.featured ? (
+                        <span className="mono-label inline-flex w-fit rounded-full bg-primary px-2.5 py-1 text-primary-foreground">
+                          Legnépszerűbb
+                        </span>
+                      ) : null}
+                    </div>
+
                     <h3
                       className={
                         pkg.featured
-                          ? "text-2xl leading-tight font-semibold text-foreground sm:text-3xl"
-                          : "text-2xl leading-tight font-semibold text-paper-foreground sm:text-3xl"
+                          ? "mt-5 text-3xl leading-[1.05] font-semibold tracking-tight text-foreground sm:text-4xl"
+                          : "mt-5 text-3xl leading-[1.05] font-semibold tracking-tight text-paper-foreground sm:text-4xl"
                       }
                     >
                       {pkg.name}
                     </h3>
+
                     <p
                       className={
                         pkg.featured
-                          ? "mt-1 font-display text-2xl font-semibold text-accent"
-                          : "mt-1 font-display text-2xl font-semibold text-paper-foreground"
+                          ? "mt-3 text-sm font-normal text-muted-foreground"
+                          : "mt-3 text-sm font-normal text-ink-muted"
                       }
                     >
                       {pkg.price}
                     </p>
+
                     <p
                       className={
                         pkg.featured
-                          ? "mt-3 text-sm leading-relaxed text-muted-foreground"
-                          : "mt-3 text-sm leading-relaxed text-ink-muted"
+                          ? "mt-4 text-sm leading-relaxed text-muted-foreground"
+                          : "mt-4 text-sm leading-relaxed text-ink-muted"
                       }
                     >
                       {pkg.text}
                     </p>
-                    <ul className="mt-6 flex flex-1 flex-col gap-2.5">
+
+                    <ul
+                      className={
+                        pkg.featured
+                          ? "mt-6 flex flex-1 flex-col gap-2.5 border-t border-border pt-6"
+                          : "mt-6 flex flex-1 flex-col gap-2.5 border-t border-hairline pt-6"
+                      }
+                    >
                       {pkg.items.map((item) => (
                         <li
                           key={item}
