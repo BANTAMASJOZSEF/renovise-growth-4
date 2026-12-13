@@ -20,6 +20,9 @@ import { FaqAccordion, type FaqItem } from "@/components/site/faq-accordion";
 import { HeroPanel } from "@/components/site/hero-panel";
 import { Reveal } from "@/components/site/reveal";
 
+const OG_IMAGE =
+  "https://vibe.filesafe.space/1797115214266089135/assets/f13b0636-30b3-466b-a1a0-eceb5969b11d.png";
+
 const FAQ: FaqItem[] = [
   {
     q: "Mennyi idő alatt látszik eredmény?",
@@ -67,8 +70,14 @@ export const Route = createFileRoute("/")({
           "Marketing, weboldal, funnel, CRM és automatizálás építőipari cégeknek — egy rendszerben, mérhetően.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://renovise.hu/" },
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:alt", content: "renovise — építőipari marketing ügynökség" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: OG_IMAGE },
+      { name: "twitter:image:alt", content: "renovise — építőipari marketing ügynökség" },
     ],
+    links: [{ rel: "canonical", href: "https://renovise.hu/" }],
     scripts: [
       {
         type: "application/ld+json",

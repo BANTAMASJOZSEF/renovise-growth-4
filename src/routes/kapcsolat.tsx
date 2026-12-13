@@ -7,6 +7,9 @@ import { Reveal } from "@/components/site/reveal";
 import { PageHero } from "@/components/site/page-hero";
 import { cn } from "@/lib/utils";
 
+const OG_IMAGE =
+  "https://vibe.filesafe.space/1797115214266089135/assets/f13b0636-30b3-466b-a1a0-eceb5969b11d.png";
+
 export const Route = createFileRoute("/kapcsolat")({
   head: () => ({
     meta: [
@@ -23,7 +26,48 @@ export const Route = createFileRoute("/kapcsolat")({
           "Visszahívás egy munkanapon belül: hirdetés, weboldal, funnel és leadkezelés átnézése 30 perc alatt.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://renovise.hu/kapcsolat" },
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:alt", content: "renovise — kérj visszahívást" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: OG_IMAGE },
+      { name: "twitter:image:alt", content: "renovise — kérj visszahívást" },
+    ],
+    links: [{ rel: "canonical", href: "https://renovise.hu/kapcsolat" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          name: "renovise",
+          url: "https://renovise.hu/kapcsolat",
+          email: "hello@renovise.hu",
+          telephone: "+36 30 123 4567",
+          priceRange: "Egyedi ajánlat",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Váci utca 12.",
+            postalCode: "1052",
+            addressLocality: "Budapest",
+            addressCountry: "HU",
+          },
+          openingHoursSpecification: {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            opens: "09:00",
+            closes: "17:00",
+          },
+          areaServed: { "@type": "Country", name: "Magyarország" },
+          knowsAbout: [
+            "Építőipari marketing",
+            "Google Ads",
+            "Facebook Ads",
+            "CRM",
+            "Marketing automatizálás",
+          ],
+        }),
+      },
     ],
   }),
   component: ContactPage,

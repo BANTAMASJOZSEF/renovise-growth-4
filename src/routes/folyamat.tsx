@@ -7,6 +7,9 @@ import { Eyebrow } from "@/components/site/eyebrow";
 import { PageHero } from "@/components/site/page-hero";
 import { Reveal } from "@/components/site/reveal";
 
+const OG_IMAGE =
+  "https://vibe.filesafe.space/1797115214266089135/assets/f13b0636-30b3-466b-a1a0-eceb5969b11d.png";
+
 export const Route = createFileRoute("/folyamat")({
   head: () => ({
     meta: [
@@ -23,8 +26,14 @@ export const Route = createFileRoute("/folyamat")({
           "90 napos terv, mérhető lépések: mit kapsz az első héttől a stabil leadmennyiségig.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://renovise.hu/folyamat" },
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:alt", content: "renovise — 90 napos építőipari marketing terv" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: OG_IMAGE },
+      { name: "twitter:image:alt", content: "renovise — 90 napos építőipari marketing terv" },
     ],
+    links: [{ rel: "canonical", href: "https://renovise.hu/folyamat" }],
   }),
   component: ProcessPage,
 });

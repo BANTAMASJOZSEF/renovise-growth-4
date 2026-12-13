@@ -19,6 +19,9 @@ import { FaqAccordion, type FaqItem } from "@/components/site/faq-accordion";
 import { PageHero } from "@/components/site/page-hero";
 import { Reveal } from "@/components/site/reveal";
 
+const OG_IMAGE =
+  "https://vibe.filesafe.space/1797115214266089135/assets/f13b0636-30b3-466b-a1a0-eceb5969b11d.png";
+
 export const Route = createFileRoute("/szolgaltatasok")({
   head: () => ({
     meta: [
@@ -35,8 +38,20 @@ export const Route = createFileRoute("/szolgaltatasok")({
           "A teljes építőipari marketingrendszer: láthatóság, konverzió és utánkövetés egy csapattól.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://renovise.hu/szolgaltatasok" },
+      { property: "og:image", content: OG_IMAGE },
+      {
+        property: "og:image:alt",
+        content: "renovise szolgáltatások — építőipari marketingrendszer",
+      },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: OG_IMAGE },
+      {
+        name: "twitter:image:alt",
+        content: "renovise szolgáltatások — építőipari marketingrendszer",
+      },
     ],
+    links: [{ rel: "canonical", href: "https://renovise.hu/szolgaltatasok" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -47,6 +62,30 @@ export const Route = createFileRoute("/szolgaltatasok")({
             "@type": "Question",
             name: item.q,
             acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Építőipari marketing szolgáltatások",
+          itemListElement: GROUPS.flatMap((group) => group.items).map((item, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            item: {
+              "@type": "Service",
+              name: item.title,
+              description: item.text,
+              serviceType: item.title,
+              provider: {
+                "@type": "Organization",
+                name: "renovise",
+                url: "https://renovise.hu",
+              },
+              areaServed: { "@type": "Country", name: "Magyarország" },
+            },
           })),
         }),
       },
