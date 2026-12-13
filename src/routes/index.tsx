@@ -395,7 +395,7 @@ function HomePage() {
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <ArrowButton to="/kapcsolat" variant="ink">
-                  Az első három partner közé kérem
+                  Induló partnernek jelentkezem
                 </ArrowButton>
                 <ArrowButton to="/folyamat" variant="secondary">
                   90 napos terv
