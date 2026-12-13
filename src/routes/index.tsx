@@ -178,15 +178,17 @@ function HomePage() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-background" />
 
         <div className="relative shell">
-          <div className="mx-auto max-w-3xl text-center">
+          <div className="mx-auto max-w-3xl text-center lg:max-w-6xl">
             <Reveal>
               <Eyebrow>Építőipari marketing specialista</Eyebrow>
             </Reveal>
             <Reveal delay={80}>
-              <h1 className="mt-7 text-[2.6rem] leading-[1.02] font-semibold text-foreground sm:text-6xl lg:text-7xl">
+              <h1 className="mt-7 text-[2.6rem] leading-[1.02] font-semibold text-foreground sm:text-6xl lg:text-[clamp(3.5rem,5.6vw,4.5rem)]">
                 Több megkeresés.
                 <br />
-                <span className="text-gradient-brand">Kevesebb elveszett ajánlat.</span>
+                <span className="text-gradient-brand lg:whitespace-nowrap">
+                  Kevesebb elveszett ajánlat.
+                </span>
               </h1>
             </Reveal>
             <Reveal delay={160}>
