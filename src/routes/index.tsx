@@ -203,7 +203,7 @@ const PROMISES = [
     text: "Az első három építőipari ügyféllel induló áron és heti egyeztetéssel dolgozunk. Cserébe valós referenciát és esettanulmányt kérünk.",
   },
   {
-    title: "Esettakarítás 3 hónap után",
+    title: "Esettanulmányok 3 hónap múlva",
     text: "Az első esettanulmányokat 3–6 hónap múlva tesszük ki, a valós számokkal és az ügyfél írásos hozzájárulásával.",
   },
 ];
